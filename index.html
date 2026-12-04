@@ -660,6 +660,24 @@ body.locked{position:fixed;left:0;right:0;overflow:hidden}
 .kchip{font-size:13px;font-weight:600;padding:6px 10px;border-radius:99px;display:inline-flex;align-items:center;gap:6px;max-width:100%;text-align:left}
 .kchip.bad{background:var(--bad-soft);color:color-mix(in srgb,var(--bad) 80%,var(--ink))}.kchip.ok{background:var(--ok-soft);color:color-mix(in srgb,var(--ok) 75%,var(--ink))}
 .kchip em{font-style:normal;font-size:11px;font-weight:800;background:var(--bad);color:#fff;border-radius:99px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 5px}
+
+/* 3.3: geraten, Beispiel, Lernvideo, eigene Karten, Formelblatt-PDF */
+.kger{display:flex;gap:6px}.kger button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:650;padding:9px 8px;border-radius:12px;background:var(--hair);color:var(--ink-2)}
+.kger button svg{width:15px;height:15px}.kger button.on{background:var(--ink);color:var(--bg)}
+.kger.own button{padding:14px 8px;font-size:15px}.kger.own button:first-child{background:var(--ok-soft);color:var(--ok)}.kger.own button:last-child{background:var(--bad-soft);color:var(--bad)}
+.moretext.bsp{border-left:3px solid var(--c,var(--accent));padding:8px 12px;border-radius:4px 10px 10px 4px;background:color-mix(in srgb,var(--c,var(--accent)) 7%,transparent)}
+.moretext.bsp p{font-size:14.5px;line-height:1.55;font-variant-numeric:tabular-nums}
+.kvid{display:flex;gap:10px;align-items:center;padding:9px 11px;border-radius:12px;background:var(--hair);font-size:12.5px;color:var(--ink-2)}
+.kvid .kvi{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--c,var(--accent));color:#fff}.kvid .kvi svg{width:13px;height:13px;margin-left:2px}
+.kvid b{display:block;color:var(--ink);font-size:13.5px;margin-top:1px}.kvid small{display:block;font-size:12px;color:var(--ink-3)}
+.ofl{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:650;color:var(--ink-2);margin-top:12px}
+.ofl input,.ofl select,.ofl textarea{font:inherit;font-size:16px;font-weight:450;color:var(--ink);padding:11px 12px;border-radius:12px;border:1px solid var(--cardline,var(--hair));background:var(--paper,var(--glass-strong));resize:vertical}
+.topic.owni{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:10px;text-align:left}.topic.owni .dot{width:9px;height:9px;border-radius:50%;grid-row:1/3;align-self:center}
+.topic.owni b{grid-column:2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.topic.owni small{grid-column:2}.topic.owni .chev{grid-column:3;grid-row:1/3;align-self:center}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:6px}.btn2 svg{width:17px;height:17px;flex:none}
+.fpdfs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.fpdf{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-size:13.5px;font-weight:650;padding:8px 12px 8px 8px;border-radius:12px;background:var(--paper,var(--glass-strong));border:1px solid var(--cardline,var(--hair))}
+.fpdf span{font-size:10.5px;font-weight:800;color:#fff;background:var(--c);border-radius:6px;padding:3px 6px;letter-spacing:.04em}
 </style>
 </head><body>
 
@@ -748,12 +766,13 @@ const FIG = (() => {
       <path d="M45 15V150H305" style="${ink};stroke-width:1.5"/>${t(300,168,"Lastspiele N (log)","end")}${t(38,24,"σ_a","end")}
       <path d="M52 34Q120 50 175 108Q190 116 205 116H300" style="${acc};stroke-width:2.4;fill:none"/>
       <path d="M205 116H300" style="stroke:var(--accent);stroke-width:5;opacity:.25"/>${t(252,104,"?","middle","fill:var(--accent);font-weight:700")}`),
-    pfettendach: () => S(`
+    pfettendach: () => S(arrow("apf","var(--ink)")+`
       <path d="M30 142H290" style="${ink};stroke-width:3"/>
       <path d="M40 140L160 38L280 140" style="stroke:var(--c-bsk);stroke-width:5;fill:none;stroke-linejoin:round"/>
       <rect x="94" y="90" width="13" height="13" style="fill:var(--c-bauko)"/><rect x="214" y="90" width="13" height="13" style="fill:var(--c-bauko)"/>
       <rect x="97" y="103" width="7" height="38" style="fill:var(--ink-3)"/><rect x="217" y="103" width="7" height="38" style="fill:var(--ink-3)"/>
-      ${t(56,98,"①","middle","font-size:17px;font-weight:700")}${t(132,108,"②","middle","font-size:17px;font-weight:700")}${t(84,130,"③","middle","font-size:17px;font-weight:700")}`),
+      ${t(46,96,"①","middle","font-size:17px;font-weight:700")}${t(146,84,"②","middle","font-size:17px;font-weight:700")}${t(140,128,"③","middle","font-size:17px;font-weight:700")}
+      <path d="M53 99L68 110" style="${ink};stroke-width:1.4" marker-end="url(#apf)"/><path d="M137 84L111 94" style="${ink};stroke-width:1.4" marker-end="url(#apf)"/><path d="M131 124L108 122" style="${ink};stroke-width:1.4" marker-end="url(#apf)"/>`),
     traeger: () => S(arrow("aq","var(--accent)")+`
       <path d="M50 36H270" style="${acc};stroke-width:1.5"/>${[50,72,94,116,138,160,182,204,226,248,270].map(x=>`<path d="M${x} 36V64" style="${acc};stroke-width:1.2" marker-end="url(#aq)"/>`).join("")}${t(160,28,"q","middle","fill:var(--accent);font-weight:700")}
       <path d="M50 70H270" style="stroke:var(--ink);stroke-width:5"/>
@@ -1666,7 +1685,7 @@ if (typeof KORREKTUR !== "undefined") AUFG.forEach(a => { const x = KORREKTUR[a.
 const ALLQ = FRAGEN.filter(q => !q.weg), ALLA = AUFG.filter(a => !a.weg);
 
 /* storage */
-const APP_VERSION = "3.2";
+const APP_VERSION = "3.3";
 const KEY = "klausurduell.v1";
 let S = {cards:{}, days:{}, aufg:{}};
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e) {}
@@ -1684,6 +1703,12 @@ if(!S.notes) S.notes = []; if(!S.hide) S.hide = {}; if(!S.df) S.df = {}; if(!S.t
 /* v1.5: ausgeblendete Fragen/Aufgaben aus allen Listen nehmen (Lernstand bleibt erhalten) */
 function applyHidden(){ FRAGEN.length = 0; ALLQ.forEach(q => { if(!S.hide[q.id]) FRAGEN.push(q); }); AUFG.length = 0; ALLA.forEach(a => { if(!S.hide[a.id]) AUFG.push(a); }); }
 applyHidden();
+/* 3.3: eigene Karteikarten – liegen in S.own und laufen ganz normal im Karteikasten mit */
+if(!Array.isArray(S.own)) S.own = [];
+function ownQ(o){ return {id:o.id, f:o.f, t:o.t||"Eigene Karten", typ:"own", q:o.q, ans:o.a, e:"", s:"Eigene Karteikarte", st:2, own:1}; }
+function syncOwn(){ for(let i=FRAGEN.length-1;i>=0;i--) if(FRAGEN[i].typ==="own") FRAGEN.splice(i,1); for(let i=ALLQ.length-1;i>=0;i--) if(ALLQ[i].typ==="own") ALLQ.splice(i,1);
+  S.own.forEach(o=>{ const q=ownQ(o); ALLQ.push(q); if(!S.hide[q.id]) FRAGEN.push(q); BYID[q.id]=q; }); }
+function fmtOwn(t){ return esc(t||"").replace(/\n/g,"<br>"); }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
 const dayKey = (d=new Date()) => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const dayNum = (d=new Date()) => Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);
@@ -1815,6 +1840,7 @@ function vFaecher(){
     <div class="head"><div><div class="eyebrow">Wintersemester 26/27</div><h1>Fächer</h1></div></div>
     <p class="legend" style="margin:-12px 4px 0">Tippe ein Fach an, um nach Thema zu üben. Die Fragen sind zum Merken gedacht – Begriffe, Zusammenhänge und das Vorgehen bei Rechenwegen. Selbst rechnen kannst du freiwillig bei den Lösungsweg-Aufgaben.</p>
     ${subjectList()}
+    <button class="row glass press" style="border-radius:22px;border:0" data-act="own-list"><div class="round" style="background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);width:36px;height:36px">${I.note}</div><div class="t"><b>Eigene Karteikarten</b><small>${S.own.length ? `${S.own.length} ${S.own.length===1?"Karte":"Karten"} – laufen im Karteikasten mit` : "Schreib dir selbst Karten, z. B. aus der Vorlesung"}</small></div>${I.chev}</button>
     <button class="row glass press" style="border-radius:22px;border:0" data-act="formeln"><div class="round" style="background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok);width:36px;height:36px">${I.sigma}</div><div class="t"><b>Formelsammlung</b><small>${FORM.length} Formeln aus allen Fächern, durchsuchbar</small></div>${I.chev}</button>
     <div class="sec"><div class="sec-h"><h2>Fragetypen</h2></div>
       <div class="list glass">${[["mc","Auswahl","Eine von vier Antworten ist richtig."],["wf","Wahr oder falsch","Eine Aussage prüfen."],["ord","Reihenfolge","Schritte eines Vorgehens ordnen."],["pair","Zuordnen","Begriffe und Bedeutungen verbinden."]].map(([t,n,d])=>`<div class="row"><div class="round" style="background:var(--glass-soft);width:36px;height:36px"><b style="font-size:13px">${FRAGEN.filter(q=>q.typ===t).length}</b></div><div class="t"><b>${n}</b><small>${d}</small></div></div>`).join("")}<button class="row press" data-tab="aufgaben"><div class="round" style="background:var(--glass-soft);width:36px;height:36px"><b style="font-size:13px">${AUFG.length}</b></div><div class="t"><b>Lösungsweg</b><small>Eine Übungsaufgabe Schritt für Schritt lösen.</small></div>${I.chev}</button></div></div>
@@ -1923,6 +1949,7 @@ function subjectSheet(f){
     <button class="tswitch press" data-act="tiefe" data-f="${f}" role="switch" aria-checked="${tiefeAn(f)}"><span class="t"><b>Von leicht nach schwer</b><small>${tiefeAn(f) ? "Neue Fragen je Thema: Grundlagen → Verstehen → Anwenden" : "Aus: neue Fragen kommen gemischt"}</small></span><span class="sw${tiefeAn(f)?" on":""}"><i></i></span></button>
     <div style="margin-top:8px">${topics.map(t=>{const tq=qs.filter(q=>q.t===t),m=mastery(tq),ts=themaStufe(tq);return `<button class="topic press" data-act="start-topic" data-f="${f}" data-t="${esc(t)}"><b>${esc(t)}</b>${tiefeAn(f) ? `<small class="tst">${ts ? stufenBalken(ts, cssC(f)) + STN[ts] : "alle Stufen gesehen"}</small>` : ""}<small>${tq.length} · ${Math.round(m*100)} %</small>${I.chev}</button>`}).join("")}</div>
     ${AUFG.some(a=>a.f===f) ? `<h2 style="margin:22px 0 6px;font-size:17px">Lösungswege</h2>${AUFG.filter(a=>a.f===f).map(a=>`<button class="topic press" data-act="task" data-id="${a.id}"><b>${esc(a.titel)}</b>${tStatus(a)}${I.chev}</button>`).join("")}` : ""}
+    <button class="link" style="margin-top:10px;display:flex;align-items:center;gap:8px" data-act="own-list" data-f="${f}"><span style="width:18px;height:18px;display:inline-grid">${I.note}</span>Eigene Karteikarten ${esc(FACH[f].n)} (${S.own.filter(o=>o.f===f).length})</button>
     <button class="link" style="margin-top:10px;display:flex;align-items:center;gap:8px" data-act="note-fach" data-f="${f}"><span style="width:18px;height:18px;display:inline-grid">${I.note}</span>Wunsch oder Anmerkung zu diesem Fach</button>`);
 }
 /* 3.2: Karteikasten und Lücken je Fach */
@@ -1951,6 +1978,29 @@ function kastenPanel(f){
     ${K.sicher.length ? `<div class="kgrp"><span class="kgl ok">Sitzt sicher · ${K.sicher.length}</span><div class="kchips">${K.sicher.map(x=>chip(x,"ok")).join("")}</div></div>` : ""}
     <p class="kleg" style="margin-top:8px">${K.aufbau.length} ${K.aufbau.length===1?"Thema":"Themen"} im Aufbau · ${K.offen.length} noch nicht begonnen${!K.luecken.length && !K.sicher.length ? " – sobald du Fragen beantwortest, siehst du hier, was sitzt und wo Lücken sind." : ""}</p></div>`;
 }
+function ownSheet(f){
+  const L=S.own.filter(o=>!f||o.f===f);
+  openSheet(`<h2>Eigene Karteikarten</h2><p class="sub">Schreib dir selbst Karten, zum Beispiel aus der Vorlesung. Sie laufen ganz normal im Karteikasten mit: Du siehst die Vorderseite, drehst um und sagst, ob du es wusstest.</p>
+    <div class="btnrow" style="margin-top:4px"><button class="btn2 acc press" data-act="own-new" data-f="${f}">${I.note}Neue Karte</button>${L.length?`<button class="btn2 press" data-act="own-learn" data-f="${f}">${I.play}Üben (${L.length})</button>`:""}</div>
+    <div style="margin-top:12px">${L.length ? L.slice().reverse().map(o=>`<button class="topic press owni" data-act="own-edit" data-id="${o.id}"><span class="dot" style="background:${cssC(o.f)}"></span><b>${esc(o.q)}</b><small>${esc(FACH[o.f].n)} · ${esc(o.t||"Eigene Karten")}${card(o.id)?` · Fach ${boxOf(o.id)}`:" · neu"}</small>${I.chev}</button>`).join("") : `<p class="legend">Noch keine eigenen Karten.</p>`}</div>`);
+}
+function ownEdit(id, f0){
+  const o = id ? S.own.find(x=>x.id===id) : {f: f0 || (FACH[S.lastF] ? S.lastF : "phys"), t:"", q:"", a:""};
+  const topics=[...new Set(ALLQ.filter(q=>q.f===o.f && q.typ!=="own").map(q=>q.t))];
+  openSheet(`<h2>${id?"Karte bearbeiten":"Neue Karte"}</h2>
+    <label class="ofl">Fach<select id="of">${ORDER.map(k=>`<option value="${k}"${k===o.f?" selected":""}>${esc(FACH[k].n)}</option>`).join("")}</select></label>
+    <label class="ofl">Thema<input id="ot" list="otl" value="${esc(o.t||"")}" placeholder="z. B. ${esc(topics[0]||"Eigene Karten")}"><datalist id="otl">${topics.map(t=>`<option value="${esc(t)}">`).join("")}</datalist></label>
+    <label class="ofl">Vorderseite (Frage)<textarea id="oq" rows="3" placeholder="Was ist …?">${esc(o.q||"")}</textarea></label>
+    <label class="ofl">Rückseite (Antwort)<textarea id="oa" rows="4" placeholder="Die Antwort, gern mit Formel oder Merksatz">${esc(o.a||"")}</textarea></label>
+    <div class="btnrow"><button class="btn2 acc press" data-act="own-save" data-id="${id||""}">Speichern</button>${id?`<button class="btn2 danger press" data-act="own-del" data-id="${id}">Löschen</button>`:`<button class="btn2 press" data-act="own-list">Abbrechen</button>`}</div>`);
+}
+function ownSave(id){
+  const f=$("#of").value, t=$("#ot").value.trim(), q=$("#oq").value.trim(), a=$("#oa").value.trim();
+  if(!q || !a){ toast("Vorder- und Rückseite ausfüllen"); return; }
+  if(id){ Object.assign(S.own.find(x=>x.id===id), {f,t,q,a}); }
+  else S.own.push({id:"own-"+Date.now().toString(36), f, t, q, a, ts:Date.now()});
+  S.lastF=f; save(); syncOwn(); ownSheet(""); toast(id?"Karte gespeichert":"Karte angelegt – sie ist jetzt im Karteikasten");
+}
 function resetSheet(){
   openSheet(`<h2>Fortschritt zurücksetzen?</h2><p class="sub">Alle Lernstufen, Aufgaben-Ergebnisse, die Serie und der Verlauf auf diesem Gerät werden gelöscht. Die Fragen bleiben erhalten.</p>
     <div class="btnrow"><button class="btn2 press" data-act="close">Abbrechen</button><button class="btn2 danger press" data-act="reset-yes">Zurücksetzen</button></div>`);
@@ -1978,6 +2028,8 @@ function renderQ(){
   if(q.typ==="mc"){
     Q.state.opts = q.v && q.a.every(x=>/^(Linie|Kurve|Pfeil) /.test(x)) ? q.a.map((t,k)=>({t,ok:k===0})).sort((x,y)=>x.t.localeCompare(y.t,"de")) : shuffle(q.a.map((t,k)=>({t,ok:k===0})));
     body = `<div class="opts">${Q.state.opts.map((o,k)=>`<button class="opt glass press" data-act="mc" data-k="${k}"><span class="k">${q.v ? "" : "ABCD"[k]}</span><span>${esc(o.t)}</span></button>`).join("")}</div>`;
+  } else if(q.typ==="own"){
+    body = `<div id="ownbox"><button class="cta press" data-act="own-show">${I.redo}Karte umdrehen</button><div class="hint" style="margin-top:8px">Überleg dir die Antwort, dann dreh die Karte um und sag ehrlich, ob du es wusstest.</div></div>`;
   } else if(q.typ==="wf"){
     body = `<div class="wfrow"><button class="wf glass press" data-act="wf" data-v="1">${I.check}Wahr</button><button class="wf glass press" data-act="wf" data-v="0">${I.x}Falsch</button></div>`;
   } else if(q.typ==="ord"){
@@ -2011,7 +2063,7 @@ function drawPairs(){
 }
 function haptic(ok){ try{ navigator.vibrate && navigator.vibrate(ok?12:[18,40,18]); }catch(e){} }
 function record(ok){
-  const q=Q.list[Q.i], gp=gPre(q), c=S.cards[q.id]||{b:0,r:0,w:0}, dn=dayNum();
+  const q=Q.list[Q.i], gp=gPre(q), c=S.cards[q.id]||{b:0,r:0,w:0}, dn=dayNum(), prevB=c.b, prevDue=c.due;
   if(ok){ c.b=Math.min(5,c.b+1); c.r++; } else { c.b=1; c.w++; }
   c.due = dn + (ok ? INTERVAL[c.b] : 0); c.last=ok; S.cards[q.id]=c;
   /* 3.2: Wiederholung in derselben Runde – richtig zählt dann nur als „morgen wieder“, nicht als Aufstieg */
@@ -2028,11 +2080,15 @@ function record(ok){
   const extra = q.typ==="ord" && !ok ? `<ol>${q.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>` : "";
   const pairExtra = q.typ==="pair" && !ok ? `<p style="color:var(--ink-2);font-size:14px">${Q.state.miss} ${Q.state.miss===1?"Fehlversuch":"Fehlversuche"} beim Zuordnen – die Frage kommt bald wieder.</p>` : "";
   const kast = ok ? (isRep ? `Bleibt in Fach 1 · morgen wieder` : `Rückt in Fach ${c.b} von 5 · wieder in ${INTERVAL[c.b]} ${INTERVAL[c.b]===1?"Tag":"Tagen"}`) : (reIn ? `Zurück in Fach 1 · kommt in dieser Runde noch einmal` : `Zurück in Fach 1 · kommt heute noch einmal`);
-  const richtig = q.typ==="mc" && !ok ? `<div class="kright"><span>Richtige Antwort</span>${esc(q.a[0])}</div>` : "";
+  const richtig = q.typ==="mc" && !ok ? `<div class="kright"><span>Richtige Antwort</span>${esc(q.a[0])}</div>` : q.typ==="own" ? `<div class="kright"><span>Rückseite</span>${fmtOwn(q.ans)}</div>` : "";
+  Q.state.guess = {id:q.id, prevB, prevDue, isRep};
+  const ger = ok && !isRep ? `<div class="kger" id="kger"><button class="press on" data-act="ksicher">${I.check}Sicher gewusst</button><button class="press" data-act="kgeraten">Nur geraten</button></div>` : "";
+  const bsp = typeof BEISPIEL!=="undefined" && BEISPIEL[q.id] ? `<button class="more press" data-act="more">Beispiel ansehen ${I.chev}</button><div class="moretext bsp" hidden><b>Beispiel</b><p>${esc(BEISPIEL[q.id]).replace(/\n/g,"<br>")}</p></div>` : "";
+  const vs = typeof VIDSTELLE!=="undefined" && VIDSTELLE[q.id] ? (([v,part,t,ex])=>{ const V=VIDLISTE[v]; if(!V) return ""; const name=V[0]+(V[1].length>1?` · Teil ${part+1}`:""); return `<div class="kvid"><span class="kvi">${I.play}</span><span>Im Lernvideo erklärt<b>${esc(name)}</b><small>${ex?"ab":"ab ca."} ${Math.floor(t/60)}:${String(t%60).padStart(2,"0")} · Ordner „5 Lernvideos“</small></span></div>`; })(VIDSTELLE[q.id]) : "";
   $("#fb").innerHTML = "";
   $("#karte").insertAdjacentHTML("beforeend", `<div class="kface kback fb"><div class="fh"><span class="badge ${ok?"ok":"no"}">${ok?I.check:I.x}</span><b>${ok?["Richtig","Genau","Sitzt"][Math.floor(Math.random()*3)]:"Nicht ganz"}</b><button class="kturn press" data-act="kflip" aria-label="Karte umdrehen">${I.redo}Frage</button></div>
-    <div class="kkasten${ok?" ok":""}"><span class="kbox">${[1,2,3,4,5].map(i=>`<i class="${i<=c.b?"on":""}"></i>`).join("")}</span>${kast}</div>${richtig}
-    ${extra}${pairExtra}<p>${q.typ==="wf" ? `<b>Die Aussage ist ${q.c?"wahr":"falsch"}.</b> `+esc(q.e.replace(/^(Richtig|Falsch)\s*[.–-]?\s*/,"").replace(/^./,c=>c.toUpperCase())) : esc(q.e)}</p>${q.ev && typeof FIG!=="undefined" && FIG[q.ev] ? `<div class="fig">${FIG[q.ev]()}</div>` : ""}<div class="src">${I.book}${esc(q.s)}</div>${folBtn(q.id)}${FORM.some(x=>x.f===q.f && x.t===q.t) ? `<button class="more press" data-act="formeln" data-f="${q.f}" data-t="${esc(q.t)}">Formeln zum Thema ${I.chev}</button>` : ""}${typeof THEMEN!=="undefined" && THEMEN[q.f+"|"+q.t] ? `<button class="more press" data-act="more">Mehr erfahren ${I.chev}</button><div class="moretext" hidden><b>${esc(q.t)}</b><p>${esc(THEMEN[q.f+"|"+q.t])}</p></div>` : ""}</div>`);
+    <div class="kkasten${ok?" ok":""}"><span class="kbox">${[1,2,3,4,5].map(i=>`<i class="${i<=c.b?"on":""}"></i>`).join("")}</span><span id="kasttxt">${kast}</span></div>${ger}${richtig}
+    ${extra}${pairExtra}${q.e ? `<p>${q.typ==="wf" ? `<b>Die Aussage ist ${q.c?"wahr":"falsch"}.</b> `+esc(q.e.replace(/^(Richtig|Falsch)\s*[.–-]?\s*/,"").replace(/^./,c=>c.toUpperCase())) : esc(q.e)}</p>` : ""}${bsp}${q.ev && typeof FIG!=="undefined" && FIG[q.ev] ? `<div class="fig">${FIG[q.ev]()}</div>` : ""}<div class="src">${I.book}${esc(q.s)}</div>${vs}${folBtn(q.id)}${FORM.some(x=>x.f===q.f && x.t===q.t) ? `<button class="more press" data-act="formeln" data-f="${q.f}" data-t="${esc(q.t)}">Formeln zum Thema ${I.chev}</button>` : ""}${typeof THEMEN!=="undefined" && THEMEN[q.f+"|"+q.t] ? `<button class="more press" data-act="more">Mehr erfahren ${I.chev}</button><div class="moretext" hidden><b>${esc(q.t)}</b><p>${esc(THEMEN[q.f+"|"+q.t])}</p></div>` : ""}</div>`);
   $("#karte .kfront").insertAdjacentHTML("beforeend", `<button class="kturn kfr press" data-act="kflip" aria-label="Karte umdrehen">${I.redo}Antwort</button>`);
   requestAnimationFrame(()=>requestAnimationFrame(()=>{ const k=$("#karte"); if(k) k.classList.add("flip"); }));
   if(gchip && gOn()) $("#fb").insertAdjacentHTML("afterbegin", gchip);
@@ -2379,7 +2435,9 @@ function drawFormeln(){
   const fs = ORDER.filter(f => FORM.some(x => x.f === f));
   $("#fchips").innerHTML = [`<button class="press${FS.f ? "" : " on"}" data-act="fchip" data-f="">Alle</button>`].concat(fs.map(f => `<button class="press${FS.f===f ? " on" : ""}" data-act="fchip" data-f="${f}">${esc(FACH[f].n)}</button>`)).join("");
   const q = FS.q, list = FORM.filter(x => (!FS.f || x.f === FS.f) && (!FS.t || x.t === FS.t) && (!q || (x.n + " " + x.x + " " + x.e + " " + x.t).toLowerCase().includes(q)));
-  let html = FS.t ? `<p class="legend" style="margin:0 0 6px">Thema: <b>${esc(FS.t)}</b> · <a href="#" data-act="fchip" data-f="${FS.f}">alle Themen zeigen</a></p>` : "", last = "";
+  const pdfOK = !framed && /^https?:$/.test(location.protocol), pf = FS.f ? [FS.f] : fs;
+  let html = pdfOK ? `<div class="fpdfs">${pf.map(f=>`<a class="fpdf press" href="formeln/${f}.pdf" target="_blank" rel="noopener" style="--c:${cssC(f)}"><span>PDF</span>Formelblatt ${esc(FACH[f].n)}</a>`).join("")}</div>` : "";
+  html += FS.t ? `<p class="legend" style="margin:0 0 6px">Thema: <b>${esc(FS.t)}</b> · <a href="#" data-act="fchip" data-f="${FS.f}">alle Themen zeigen</a></p>` : "", last = "";
   list.forEach(x => { const g = FACH[x.f].n + " · " + x.t; if (g !== last) { html += `<div class="fgrp">${esc(g)}</div>`; last = g; }
     html += `<div class="fitem" style="--c:${cssC(x.f)}"><b>${esc(x.n)}</b><div class="fx">${esc(x.x)}</div>${x.e ? `<p>${esc(x.e)}</p>` : ""}</div>`; });
   $("#flist").innerHTML = html || `<p class="legend">Nichts gefunden.</p>`;
@@ -2438,7 +2496,7 @@ function examSheet(){
     <p class="legend" style="margin-top:10px">Die Antworten zählen wie im normalen Training für deine Lernstufen. Lösungsweg-Aufgaben übst du weiter im Tab „Aufgaben“.</p>`);
 }
 function examGo(){
-  const pool = EX.f ? qsOf(EX.f) : FRAGEN, n = Math.min(EX.n, pool.length);
+  const pool = (EX.f ? qsOf(EX.f) : FRAGEN).filter(q => q.typ !== "own"), n = Math.min(EX.n, pool.length);
   const set = EX.f === "bauko" ? wsort(pool).slice(0, n) : interleave(shuffle(pool).slice(0, n));
   startQuiz(shuffle(set), "Probeklausur" + (EX.f ? " · " + FACH[EX.f].n : ""), {exam: Math.max(5, Math.round(n * .75))});
 }
@@ -5246,6 +5304,19 @@ document.addEventListener("click", e => {
   else if(a==="start-quick") startQuiz(shuffle(FRAGEN).slice(0,5),"Schnelle Runde");
   else if(a==="start-wrong") startQuiz(interleave(shuffle(wrongNow()).slice(0,10)),"Fehler wiederholen");
   else if(a==="subject") subjectSheet(b.dataset.f);
+  else if(a==="ksicher"||a==="kgeraten"){ const g=Q&&Q.state&&Q.state.guess; if(!g) return; const c=S.cards[g.id]; const kg=$("#kger");
+    if(a==="kgeraten" && !g.done){ g.done=1; g.b=c.b; g.due=c.due; c.b=Math.max(1,g.prevB||0); c.due=dayNum()+INTERVAL[1]; c.guess=(c.guess||0)+1; save(); $("#kasttxt").textContent=`Geraten · bleibt in Fach ${c.b} · morgen wieder`; document.querySelectorAll(".kbox i").forEach((x,i)=>x.classList.toggle("on",i<c.b)); }
+    if(a==="ksicher" && g.done){ g.done=0; c.b=g.b; c.due=g.due; c.guess=Math.max(0,(c.guess||1)-1); save(); $("#kasttxt").textContent=`Rückt in Fach ${c.b} von 5 · wieder in ${INTERVAL[c.b]} ${INTERVAL[c.b]===1?"Tag":"Tagen"}`; document.querySelectorAll(".kbox i").forEach((x,i)=>x.classList.toggle("on",i<c.b)); }
+    if(kg) kg.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.act===a)); }
+  else if(a==="own-show"){ const q=Q.list[Q.i]; $("#ownbox").innerHTML=`<div class="kger own"><button class="press" data-act="own-ok">${I.check}Gewusst</button><button class="press" data-act="own-no">${I.x}Nicht gewusst</button></div>`;
+    $("#karte").insertAdjacentHTML("beforeend",`<div class="kface kback fb owntmp"><div class="fh"><b>Rückseite</b></div><div class="kright"><span>Antwort</span>${fmtOwn(q.ans)}</div></div>`); requestAnimationFrame(()=>requestAnimationFrame(()=>$("#karte").classList.add("flip"))); }
+  else if(a==="own-ok"||a==="own-no"){ const t=$("#karte .owntmp"); if(t) t.remove(); $("#ownbox").innerHTML=""; record(a==="own-ok"); }
+  else if(a==="own-list") ownSheet(b.dataset.f||"");
+  else if(a==="own-new") ownEdit(null, b.dataset.f||"");
+  else if(a==="own-edit") ownEdit(b.dataset.id);
+  else if(a==="own-save") ownSave(b.dataset.id||"");
+  else if(a==="own-del"){ if(b.dataset.sure){ S.own=S.own.filter(x=>x.id!==b.dataset.id); delete S.cards[b.dataset.id]; save(); syncOwn(); ownSheet(""); toast("Karte gelöscht"); } else { b.dataset.sure=1; b.textContent="Wirklich löschen?"; } }
+  else if(a==="own-learn"){ const pool=FRAGEN.filter(q=>q.typ==="own" && (!b.dataset.f||q.f===b.dataset.f)); startQuiz(buildSession(pool,10),"Eigene Karten"); }
   else if(a==="kflip"){ const k=$("#karte"); if(k) k.classList.toggle("flip"); }
   else if(a==="luecken"){ const f=b.dataset.f, L=kastenInfo(f).luecken.map(x=>x.t), qs=qsOf(f).filter(q=>L.includes(q.t)), pool=qs.filter(q=>{const c=card(q.id); return c && (c.last===false || c.b<=2);}); startQuiz(buildSession(pool.length>=5?pool:qs,10),`${FACH[f].n} · Lücken`); }
   else if(a==="tiefe"){ const f=b.dataset.f; if(S.tiefeAus[f]) delete S.tiefeAus[f]; else S.tiefeAus[f]=1; save(); subjectSheet(f); toast(tiefeAn(f) ? "Von leicht nach schwer: an" : "Reihenfolge aus – neue Fragen gemischt"); }
@@ -5510,6 +5581,7 @@ setInterval(() => pushReport(), 120000);
 function pushGoto(h){ const t = (h || "").replace("#", ""); if (["heute", "faecher", "aufgaben", "stadt", "stand"].includes(t) && t !== tab) { if (t === "stadt" && !gOn()) return; tab = t; render(); window.scrollTo({top: 0}); } }
 if (!framed && "serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.goto) pushGoto(e.data.goto); });
 window.addEventListener("hashchange", () => pushGoto(location.hash));
+syncOwn();
 
 if (location.hash) { const t0 = location.hash.replace("#", ""); if (["heute","faecher","aufgaben","stand"].includes(t0) || (t0 === "stadt" && gOn())) tab = t0; }
 render();

@@ -1,6 +1,6 @@
-/* Klausurduell Offline-Speicher · Version 3.2 (5257bdd5) */
-const CACHE = "klausurduell-3.2-5257bdd5";
-const FILES = ["./", "index.html", "fragen.js", "three.min.js", "gltf-umd.js", "stadt.glb", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "v25/", "v25/index.html", "v25/fragen.js", "v25/three.min.js"];
+/* Klausurduell Offline-Speicher · Version 3.3 (6bf92b36) */
+const CACHE = "klausurduell-3.3-6bf92b36";
+const FILES = ["./", "index.html", "fragen.js", "three.min.js", "gltf-umd.js", "stadt.glb", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "formeln/hydro.pdf", "formeln/phys.pdf", "formeln/bsk.pdf", "formeln/bauko.pdf", "formeln/stat.pdf", "formeln/dap.pdf", "formeln/binf.pdf", "v25/", "v25/index.html", "v25/fragen.js", "v25/three.min.js"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); });
 self.addEventListener("message", e => { if (e.data === "skip") self.skipWaiting(); if (e.data === "version" && e.ports && e.ports[0]) e.ports[0].postMessage(CACHE); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
