@@ -509,6 +509,7 @@ body.c3on .toast.show{opacity:1}
 .erf .gbar,.alb-page .gbar{margin-top:5px;height:7px}.erf .gbar i{background:#2fb35a}.alb-page .gbar i{background:#d98a0a}
 #sheet .t-labor .sub,#sheet .t-labor p.sub,#sheet .t-papier .sub,#sheet .t-papier p.sub{color:#14233b !important}
 .gerf{pointer-events:none}
+#c3tag{display:none !important}
 /* ── 3D-STADT CSS ENDE ── */
 
 /* tab bar */
@@ -1860,7 +1861,7 @@ if (typeof KORREKTUR !== "undefined") AUFG.forEach(a => { const x = KORREKTUR[a.
 const ALLQ = FRAGEN.filter(q => !q.weg), ALLA = AUFG.filter(a => !a.weg);
 
 /* storage */
-const APP_VERSION = "4.3";
+const APP_VERSION = "4.4";
 const KEY = "klausurduell.v1";
 let S = {cards:{}, days:{}, aufg:{}};
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e) {}
@@ -4388,7 +4389,7 @@ function c3camTick(dt){
   if (C3.anim) { const A = C3.anim; A.t = Math.min(1, A.t + dt / A.d); const e = A.t < .5 ? 2 * A.t * A.t : 1 - Math.pow(-2 * A.t + 2, 2) / 2;
     for (const k of ["tx", "tz", "r", "po"]) c[k] = c3lerp(A.f[k], A.to[k], e); c.az = A.f.az + Math.atan2(Math.sin(A.to.az - A.f.az), Math.cos(A.to.az - A.f.az)) * e; if (A.t >= 1) C3.anim = null; }
   else if (Math.abs(C3.vel.x) + Math.abs(C3.vel.z) > .01 && !C3.ptr) { c.tx += C3.vel.x * dt; c.tz += C3.vel.z * dt; const f = Math.exp(-dt * 4); C3.vel.x *= f; C3.vel.z *= f; }
-  c.r = c3clamp(c.r, 4.5, 62); c.po = c3clamp(c.po, .22, 1.28); c.tx = c3clamp(c.tx, -66, 64); c.tz = c3clamp(c.tz, -56, 66);
+  c.r = c3clamp(c.r, 4.5, 105); c.po = c3clamp(c.po, .22, 1.28); c.tx = c3clamp(c.tx, -66, 64); c.tz = c3clamp(c.tz, -56, 66); gebFogZoom(c);
   c3camApply();
 }
 function c3fit(asp, fov){
@@ -4420,7 +4421,7 @@ function c3tap(cx, cy){
       c3cardOpen(b); return; }
     if (C3.place) { c3buildAt(C3.place, x, y); return; }
     C3.sel = [x, y]; c3drawer(true); return; }
-  if (h.p && h.p.z < c3zr(h.p.x) - 2.2) { toast("Hinter dem Fluss liegt Neuland – bald kannst du eine Brücke hinüber bauen"); return; }
+  if (h.p && h.p.z < c3zr(h.p.x) - 2.2) { toast("Über die Brücke im Norden geht es zum Wasserhafen"); return; }
   C3.sel = null; c3cardClose(); if (C3.drawer) c3drawer(false); c3hl();
 }
 function c3dbl(cx, cy){
@@ -4440,10 +4441,10 @@ function c3controls(cv){
     if (C3.drag) { c3dragMove(e.clientX, e.clientY); return; }
     if (P.size === 1 && !multi) { if (!moved && Math.hypot(e.clientX - sx, e.clientY - sy) > 7) moved = true; if (!moved) return;
       if (p.b === 2 || e.shiftKey) { C3CAM.az -= dx * .008; C3CAM.po -= dy * .005; } else { const [a, b] = c3pan(dx, dy); vx = vx * .6 + a * 24; vz = vz * .6 + b * 24; } }
-    else if (P.size >= 2 && g0) { const g = gest(); C3CAM.r *= g0.d / g.d; let da = g.a - g0.a; da = Math.atan2(Math.sin(da), Math.cos(da)); C3CAM.az += da; C3CAM.po -= (g.my - g0.my) * .004; g0 = g; moved = true; } });
+    else if (P.size >= 2 && g0) { const g = gest(); if (g.d > 24 && g0.d > 24) C3CAM.r *= c3clamp(g0.d / g.d, .8, 1.25); let da = g.a - g0.a; da = Math.atan2(Math.sin(da), Math.cos(da)); if (Math.abs(da) < .25) C3CAM.az += da; C3CAM.po -= (g.my - g0.my) * .003; g0 = g; moved = true; C3.vel.x = C3.vel.z = 0; } });
   const up = e => { if (!P.has(e.pointerId)) return; P.delete(e.pointerId); clearTimeout(lpT);
     if (C3.drag && P.size === 0) { C3.ptr = false; c3dragEnd(); return; }
-    if (P.size === 1) { g0 = null; if (multi) c3zoomSnap(); return; }
+    if (P.size === 1) { g0 = null; return; }
     if (P.size === 0) { C3.ptr = false;
       if (!moved && !multi && performance.now() - t0 < 450) { const now = performance.now();
         if (now - lastTap < 320 && Math.hypot(e.clientX - lx, e.clientY - ly) < 34) { clearTimeout(tapT); lastTap = 0; c3dbl(e.clientX, e.clientY); }
@@ -4499,7 +4500,7 @@ const C3I = {
 function c3dom(){
   if ($("#c3")) return;
   const el = document.createElement("section"); el.className = "c3"; el.id = "c3"; el.hidden = true; el.setAttribute("aria-label", "Deine Stadt");
-  el.innerHTML = `<canvas id="c3cv"></canvas><div class="c3labs" id="c3labs"></div><div class="c3tag" id="c3tag">Neuland<small>bald mit Brücke</small></div>
+  el.innerHTML = `<canvas id="c3cv"></canvas><div class="c3labs" id="c3labs"></div><div class="c3tag" id="c3tag" style="display:none!important"></div>
     <div class="c3top"><button class="c3btn c3g press" data-act="c3-back" aria-label="Zurück">${C3I.back}</button>
       <div class="c3mid"><div class="c3chips"><div class="c3chip c3g" id="c3coinChip"><i class="c3cn">₿</i><b id="c3coins">0</b></div><div class="c3chip c3g">${C3I.ew}<b id="c3ew">0</b></div></div></div>
       <button class="c3btn c3g press" id="c3menub" data-act="c3-menu" aria-label="Menü"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18.5" cy="12" r="2"/></svg></button></div>
@@ -5029,7 +5030,7 @@ function c3gfx(){
   C3.fast = fast; C3.sun.castShadow = !fast; C3.r.setPixelRatio(fast ? 1 : Math.min(window.devicePixelRatio || 1, 2)); c3resize(); C3.shK = "";
 }
 function c3shadowTick(){
-  const s = C3.sun, o = C3.sunO; if (!s || !o) return; const c = C3CAM, q = 2, tx = Math.round(c.tx / q) * q, tz = Math.round(c.tz / q) * q, e = Math.round(c3clamp(c.r * .8, 9, 26)), k = [tx, tz, e, o.x | 0, o.y | 0, o.z | 0].join();
+  const s = C3.sun, o = C3.sunO; if (!s || !o) return; const c = C3CAM, q = 2, tx = Math.round(c.tx / q) * q, tz = Math.round(c.tz / q) * q, e = Math.round(c3clamp(c.r * .7, 9, 46)), k = [tx, tz, e, o.x | 0, o.y | 0, o.z | 0].join();
   if (C3.shK === k) return; C3.shK = k;
   s.target.position.set(tx, 0, tz); s.target.updateMatrixWorld(); s.position.set(tx + o.x, o.y, tz + o.z);
   const sc = s.shadow.camera; sc.left = sc.bottom = -e; sc.right = sc.top = e; sc.far = 120; sc.updateProjectionMatrix();
@@ -7017,7 +7018,7 @@ function wetInit(){
 }
 function wetApply(day){
   if (!C3.rain) return; const w = wetHeute(), k = w.k, M = {sonne: 1, wolken: .72, regen: .55, gewitter: .45, schnee: .78, nebel: .66}[k];
-  C3.sun.intensity *= M; C3.hemi.intensity *= .85 + .15 * M; const fog = {nebel: [14, 62], regen: [36, 120], gewitter: [30, 110], schnee: [32, 118]}[k] || [62, 175]; C3.sc.fog.near = fog[0]; C3.sc.fog.far = fog[1];
+  C3.sun.intensity *= M; C3.hemi.intensity *= .85 + .15 * M; const fog = {nebel: [14, 62], regen: [36, 120], gewitter: [30, 110], schnee: [32, 118]}[k] || [62, 175]; C3.fogB = fog; gebFogZoom(C3CAM);
   if (k !== "sonne") { const grey = new THREE.Color(k === "nebel" ? 0xcfd6de : 0x8f9bab); C3.sc.fog.color.lerp(grey, .55 * day); const el = $("#c3"); if (el) { el.style.setProperty("--c3hor", "#" + C3.sc.fog.color.getHexString()); el.style.setProperty("--c3top", "#" + new THREE.Color(C3.skyTop).lerp(grey, .6 * day).getHexString()); } }
   C3.rain.visible = k === "regen" || k === "gewitter"; C3.snow.visible = k === "schnee";
   if (C3.terrain && C3.terrain.material) { const e = C3.terrain.material.emissive; if (e) e.setRGB(k === "schnee" ? .32 : 0, k === "schnee" ? .34 : 0, k === "schnee" ? .38 : 0); }
@@ -7137,6 +7138,9 @@ function gebAnimTick(dt, t){
     }
   });
 }
+
+/* Nebel wandert beim Herauszoomen mit, damit die Ferne weich ausläuft */
+function gebFogZoom(c){ if (!C3.sc || !C3.sc.fog) return; const b = C3.fogB || [62, 175], k = Math.max(1, c.r / 46); C3.sc.fog.near = b[0] * k; C3.sc.fog.far = b[1] * Math.max(1, c.r / 70); }
 
 /* ═════════ Geschichte: Bewohner mit Aufträgen in Kapiteln ═════════ */
 const FIG = {

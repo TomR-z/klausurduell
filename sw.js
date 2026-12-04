@@ -1,5 +1,5 @@
-/* Klausurduell Offline-Speicher · Version 4.3 (3bd27d16) */
-const CACHE = "klausurduell-4.3-3bd27d16";
+/* Klausurduell Offline-Speicher · Version 4.4 (e6db593f) */
+const CACHE = "klausurduell-4.4-e6db593f";
 const FILES = ["./", "index.html", "fragen.js", "three.min.js", "gltf-umd.js", "stadt.glb", "gebiete.glb", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "formeln/hydro.pdf", "formeln/phys.pdf", "formeln/bsk.pdf", "formeln/bauko.pdf", "formeln/stat.pdf", "formeln/dap.pdf", "formeln/binf.pdf", "v25/", "v25/index.html", "v25/fragen.js", "v25/three.min.js"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); });
 self.addEventListener("message", e => { if (e.data === "skip") self.skipWaiting(); if (e.data === "version" && e.ports && e.ports[0]) e.ports[0].postMessage(CACHE); });
