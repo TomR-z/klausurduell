@@ -610,6 +610,56 @@ body.locked{position:fixed;left:0;right:0;overflow:hidden}
 .ritem .m.half{background:var(--warn)}
 @media (max-width:380px){ .tab{font-size:9.5px} h1{font-size:30px} .hero{grid-template-columns:1fr;justify-items:center;text-align:center} .hero-t{align-items:center} .qtext{font-size:20px} .statgrid b{font-size:22px} }
 @media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none!important;transition:none!important} }
+
+/* 3.2 Lern-Design: ruhiger Papier-Hintergrund mit Punktraster, Fragen als Karteikarten */
+:root{--bg:#f4f2ed;--dot:rgba(38,46,66,.11);--paper:#fffefa;--rule:rgba(64,112,196,.15);--stack1:#f3f0e8;--stack2:#e9e5db;--cardline:rgba(30,38,58,.09);
+  --glass:rgba(255,255,255,.82);--glass-strong:rgba(255,255,255,.92);--glass-soft:rgba(255,255,255,.6);--edge-2:rgba(30,38,58,.07)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--bg:#0f1217;--dot:rgba(255,255,255,.065);--paper:#1b1f27;--rule:rgba(130,170,240,.13);--stack1:#181c24;--stack2:#14171e;--cardline:rgba(255,255,255,.07);
+  --glass:rgba(30,35,45,.82);--glass-strong:rgba(40,46,58,.9);--glass-soft:rgba(30,35,45,.6);--edge-2:rgba(255,255,255,.06)}}
+:root[data-theme="dark"]{--bg:#0f1217;--dot:rgba(255,255,255,.065);--paper:#1b1f27;--rule:rgba(130,170,240,.13);--stack1:#181c24;--stack2:#14171e;--cardline:rgba(255,255,255,.07);
+  --glass:rgba(30,35,45,.82);--glass-strong:rgba(40,46,58,.9);--glass-soft:rgba(30,35,45,.6);--edge-2:rgba(255,255,255,.06)}
+.ambient{inset:0;filter:none;opacity:1;background-color:var(--bg);background-image:radial-gradient(var(--dot) 1.1px,transparent 1.4px);background-size:22px 22px}
+.ambient i{display:none}
+.ambient.tint{background-image:radial-gradient(130% 42% at 50% -6%,color-mix(in srgb,var(--tint) 13%,transparent),transparent 72%),radial-gradient(var(--dot) 1.1px,transparent 1.4px);background-size:auto,22px 22px}
+.qbody>.qcard.glass{background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--cardline);border-top:5px solid var(--c);border-radius:16px;
+  margin:0 4px 16px;padding:18px 20px 20px;transform-origin:50% 120%;animation:karteIn .5s cubic-bezier(.2,.9,.25,1.05) backwards;
+  box-shadow:0 8px 0 -4px var(--stack1),0 9px 0 -4px var(--cardline),0 16px 0 -9px var(--stack2),0 17px 0 -9px var(--cardline),0 22px 30px -18px rgba(20,30,50,.28)}
+.qbody>.qcard.glass::before{display:none}
+@keyframes karteIn{from{opacity:0;transform:translateX(26px) rotate(2.5deg)}to{opacity:1;transform:none}}
+.qbody>.qcard .qtext{line-height:31px;background-image:linear-gradient(to bottom,transparent 30px,var(--rule) 30px);background-size:100% 31px;padding-bottom:1px}
+.qbody>.qcard .qmeta{padding-bottom:10px;border-bottom:1px dashed var(--cardline)}
+
+/* 3.2: Karte umdrehen, Karteikasten */
+.qbody{perspective:1600px}
+.qbody>.qcard.karte{display:grid;gap:0;isolation:auto;overflow:visible;opacity:1;filter:none;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1);animation-fill-mode:backwards}
+.qbody>.qcard.karte.flip{transform:rotateY(180deg)}
+.kface{grid-area:1/1;display:flex;flex-direction:column;gap:12px;-webkit-backface-visibility:hidden;backface-visibility:hidden;min-width:0}
+.karte.flip .kfront,.karte:not(.flip) .kback{pointer-events:none}
+.kturn.kfr{margin:auto 0 0 auto}
+.kface.kback{transform:rotateY(180deg);padding:0;border-radius:0;animation:none;background:none}
+.kback .fh{display:flex;align-items:center;gap:12px}
+.kturn{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:13px;font-weight:650;color:var(--ink-2);padding:6px 11px;border-radius:99px;background:var(--hair)}
+.kturn svg{width:14px;height:14px}
+.kkasten{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:650;color:var(--bad);padding:8px 11px;border-radius:12px;background:var(--bad-soft)}
+.kkasten.ok{color:var(--ok);background:var(--ok-soft)}
+.kbox{display:flex;gap:3px;flex:none}.kbox i{width:7px;height:14px;border-radius:2px;background:currentColor;opacity:.22}.kbox i.on{opacity:1}
+.kright{font-size:15.5px;font-weight:650;line-height:1.35;padding:10px 12px;border-left:3px solid var(--ok);background:var(--ok-soft);border-radius:4px 10px 10px 4px}
+.kright span{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);font-weight:700;margin-bottom:2px}
+.kpanel{margin:14px 0 4px;padding:16px;border-radius:18px;background:var(--paper);border:1px solid var(--cardline)}
+.kph{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}.kph b{font-size:16px}.kph small{color:var(--ink-3);font-weight:600}
+.kfach{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;align-items:end}
+.kf{display:flex;flex-direction:column;align-items:center;gap:3px}
+.kfb{width:100%;height:64px;border-radius:8px 8px 4px 4px;background:var(--hair);display:flex;align-items:flex-end;overflow:hidden;position:relative}
+.kfb i{display:block;width:100%;height:max(3px,var(--h));background:repeating-linear-gradient(to top,color-mix(in srgb,var(--c) 70%,var(--paper)) 0 3px,color-mix(in srgb,var(--c) 40%,var(--paper)) 3px 4px);transition:height .6s}
+.kf.neu .kfb i{background:repeating-linear-gradient(to top,color-mix(in srgb,var(--ink-3) 55%,var(--paper)) 0 3px,color-mix(in srgb,var(--ink-3) 30%,var(--paper)) 3px 4px)}
+.kf b{font-size:14px;font-variant-numeric:tabular-nums}.kf span{font-size:11px;color:var(--ink-3);font-weight:600;white-space:nowrap}
+.kleg{margin:10px 0 0;font-size:12.5px;line-height:1.4;color:var(--ink-3)}
+.kgrp{margin-top:14px}.kgl{display:inline-block;font-size:11.5px;font-weight:750;text-transform:uppercase;letter-spacing:.07em;margin-bottom:7px}
+.kgl.bad{color:var(--bad)}.kgl.ok{color:var(--ok)}
+.kchips{display:flex;flex-wrap:wrap;gap:6px}
+.kchip{font-size:13px;font-weight:600;padding:6px 10px;border-radius:99px;display:inline-flex;align-items:center;gap:6px;max-width:100%;text-align:left}
+.kchip.bad{background:var(--bad-soft);color:color-mix(in srgb,var(--bad) 80%,var(--ink))}.kchip.ok{background:var(--ok-soft);color:color-mix(in srgb,var(--ok) 75%,var(--ink))}
+.kchip em{font-style:normal;font-size:11px;font-weight:800;background:var(--bad);color:#fff;border-radius:99px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 5px}
 </style>
 </head><body>
 
@@ -1616,7 +1666,7 @@ if (typeof KORREKTUR !== "undefined") AUFG.forEach(a => { const x = KORREKTUR[a.
 const ALLQ = FRAGEN.filter(q => !q.weg), ALLA = AUFG.filter(a => !a.weg);
 
 /* storage */
-const APP_VERSION = "3.1";
+const APP_VERSION = "3.2";
 const KEY = "klausurduell.v1";
 let S = {cards:{}, days:{}, aufg:{}};
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e) {}
@@ -1782,7 +1832,7 @@ function vStand(){
     <div class="head"><div><div class="eyebrow">Auf diesem Gerät</div><h1>Lernstand</h1></div></div>
     <div class="hero glass">${ring(m,118,13,"#7fe0ff","var(--accent)",`<b>${Math.round(m*100)}</b><span>Prozent</span>`)}
       <div class="hero-t"><span class="lbl">Beherrscht insgesamt</span><span class="big">${seen ? `${seen} von ${all} Fragen schon gesehen` : "Noch keine Frage beantwortet"}</span>
-</div><p class="legend" style="grid-column:1/-1;margin:0">Jede richtige Antwort schiebt eine Frage eine Lernstufe weiter, sie kommt dann seltener. Falsch beantwortete Fragen kommen sofort wieder.</p></div>
+</div><p class="legend" style="grid-column:1/-1;margin:0">Jede richtige Antwort schiebt eine Frage eine Lernstufe weiter, sie kommt dann seltener. Falsch beantwortete Fragen kommen noch in derselben Runde wieder. Was sitzt und wo Lücken sind, siehst du je Fach.</p></div>
     <div class="statgrid"><div class="stat glass"><b>${streak()}</b><span>Tage in Folge</span></div><div class="stat glass"><b>${tr+tw}</b><span>Antworten</span></div><div class="stat glass"><b>${acc}<small style="font-size:15px"> %</small></b><span>Trefferquote</span></div></div>
     <div class="panel glass"><div class="sec-h" style="padding:0"><h2>Letzte 7 Tage</h2><small>Ziel ${GOAL}</small></div>
       <div class="week">${wk.map(x=>`<div class="col${x.t?" today":""}"><div class="b" style="height:100%"><div style="height:${Math.round(x.n/mx*100)}%"></div></div><span>${x.l}</span></div>`).join("")}</div></div>
@@ -1866,6 +1916,7 @@ function subjectSheet(f){
   const qs=qsOf(f), topics=[...new Set(qs.map(q=>q.t))], due=qs.filter(q=>isDue(q.id)).length, fresh=qs.filter(q=>!card(q.id)).length;
   openSheet(`<div style="display:flex;gap:14px;align-items:center;margin-bottom:14px">${icon(f)}<div><h2>${FACH[f].n}</h2><p class="sub" style="margin:0">${qs.length} Fragen · ${fresh} neu · ${due} fällig</p></div></div>
     <button class="cta press" style="--accent:${cssC(f)}" data-act="start-subject" data-f="${f}">${I.play}Ganzes Fach · 10 Fragen</button>
+    ${kastenPanel(f)}
     ${FOL && FOL.folien.some(x=>x.f===f) ? `<button class="link" style="display:flex;align-items:center;gap:8px;margin-top:6px" data-act="fol-gal" data-f="${f}"><span style="width:18px;height:18px;display:inline-grid">${I.slide}</span>Vorlesungsfolien ${esc(FACH[f].n)} (${FOL.folien.filter(x=>x.f===f).length})</button>` : ""}
     ${f==="bauko" && SBT.length ? `<button class="link" style="display:flex;align-items:center;gap:8px;margin-top:6px" data-act="sbt"><span style="width:18px;height:18px;display:inline-grid">${I.book}</span>Schneider-Wegweiser (${SBT.length} Fundstellen)</button>` : ""}
     ${FORM.some(x=>x.f===f) ? `<button class="link" style="display:flex;align-items:center;gap:8px;margin-top:6px" data-act="formeln" data-f="${f}"><span style="width:18px;height:18px;display:inline-grid">${I.sigma}</span>Formelsammlung ${esc(FACH[f].n)} (${FORM.filter(x=>x.f===f).length})</button>` : ""}
@@ -1873,6 +1924,32 @@ function subjectSheet(f){
     <div style="margin-top:8px">${topics.map(t=>{const tq=qs.filter(q=>q.t===t),m=mastery(tq),ts=themaStufe(tq);return `<button class="topic press" data-act="start-topic" data-f="${f}" data-t="${esc(t)}"><b>${esc(t)}</b>${tiefeAn(f) ? `<small class="tst">${ts ? stufenBalken(ts, cssC(f)) + STN[ts] : "alle Stufen gesehen"}</small>` : ""}<small>${tq.length} · ${Math.round(m*100)} %</small>${I.chev}</button>`}).join("")}</div>
     ${AUFG.some(a=>a.f===f) ? `<h2 style="margin:22px 0 6px;font-size:17px">Lösungswege</h2>${AUFG.filter(a=>a.f===f).map(a=>`<button class="topic press" data-act="task" data-id="${a.id}"><b>${esc(a.titel)}</b>${tStatus(a)}${I.chev}</button>`).join("")}` : ""}
     <button class="link" style="margin-top:10px;display:flex;align-items:center;gap:8px" data-act="note-fach" data-f="${f}"><span style="width:18px;height:18px;display:inline-grid">${I.note}</span>Wunsch oder Anmerkung zu diesem Fach</button>`);
+}
+/* 3.2: Karteikasten und Lücken je Fach */
+function kastenInfo(f){
+  const qs=qsOf(f), box=[0,0,0,0,0,0]; qs.forEach(q=>box[boxOf(q.id)]++);
+  const luecken=[], sicher=[], aufbau=[], offen=[];
+  [...new Set(qs.map(q=>q.t))].forEach(t=>{
+    const tq=qs.filter(q=>q.t===t), seen=tq.filter(q=>card(q.id));
+    if(!seen.length){ offen.push({t}); return; }
+    let r=0,w=0,b=0,wl=0; seen.forEach(q=>{const c=card(q.id); r+=c.r||0; w+=c.w||0; b+=c.b||0; if(c.last===false) wl++;});
+    const acc=r+w?r/(r+w):1, x={t,acc,wl,n:tq.length,seen:seen.length,avg:b/seen.length};
+    if(wl>0 || (r+w>=3 && acc<.6)) luecken.push(x);
+    else if(seen.length===tq.length && x.avg>=3) sicher.push(x);
+    else aufbau.push(x);
+  });
+  luecken.sort((a,b)=>b.wl-a.wl || a.acc-b.acc);
+  return {qs, box, luecken, sicher, aufbau, offen};
+}
+function kastenPanel(f){
+  const K=kastenInfo(f), mx=Math.max(1,...K.box), N=["Neu","1","2","3","4","5"];
+  const chip=(x,cls)=>`<button class="kchip ${cls} press" data-act="start-topic" data-f="${f}" data-t="${esc(x.t)}">${esc(x.t)}${cls==="bad"&&x.wl?`<em>${x.wl}</em>`:""}</button>`;
+  return `<div class="kpanel"><div class="kph"><b>Dein Karteikasten</b><small>${K.qs.length} Karten</small></div>
+    <div class="kfach">${K.box.map((n,i)=>`<div class="kf${i===0?" neu":""}" style="--c:${cssC(f)};--h:${Math.round(Math.sqrt(n/mx)*100)}%"><div class="kfb"><i></i></div><b>${n}</b><span>${i===0?"Neu":"Fach "+N[i]}</span></div>`).join("")}</div>
+    <p class="kleg">Richtig: eine Karte rückt ein Fach weiter und kommt seltener (1 · 2 · 4 · 8 · 16 Tage). Falsch: zurück in Fach 1, sie kommt noch in derselben Runde wieder.</p>
+    ${K.luecken.length ? `<div class="kgrp"><span class="kgl bad">Lücken · ${K.luecken.length}</span><div class="kchips">${K.luecken.map(x=>chip(x,"bad")).join("")}</div><button class="cta press" style="--accent:var(--bad);margin-top:10px" data-act="luecken" data-f="${f}">${I.redo}Lücken gezielt üben</button></div>` : ""}
+    ${K.sicher.length ? `<div class="kgrp"><span class="kgl ok">Sitzt sicher · ${K.sicher.length}</span><div class="kchips">${K.sicher.map(x=>chip(x,"ok")).join("")}</div></div>` : ""}
+    <p class="kleg" style="margin-top:8px">${K.aufbau.length} ${K.aufbau.length===1?"Thema":"Themen"} im Aufbau · ${K.offen.length} noch nicht begonnen${!K.luecken.length && !K.sicher.length ? " – sobald du Fragen beantwortest, siehst du hier, was sitzt und wo Lücken sind." : ""}</p></div>`;
 }
 function resetSheet(){
   openSheet(`<h2>Fortschritt zurücksetzen?</h2><p class="sub">Alle Lernstufen, Aufgaben-Ergebnisse, die Serie und der Verlauf auf diesem Gerät werden gelöscht. Die Fragen bleiben erhalten.</p>
@@ -1913,7 +1990,7 @@ function renderQ(){
   }
   el.innerHTML = `<div class="ambient tint" style="--tint:${cssC(q.f)}"><i></i><i></i><i></i><i></i></div>
   <div class="qwrap"><div class="qtop"><button class="round glass press" data-act="quit" aria-label="Beenden">${I.close}</button><div class="seg">${segs()}</div><span class="qcount">${Q.exam ? `<span class="qtimer" id="qtimer">${fmtTime(Q.exam.end-Date.now())}</span>` : `${Q.i+1}/${Q.list.length}`}</span>${Q.exam ? "" : `<button class="round glass press nbtn" data-act="note" aria-label="Anmerkung zu dieser Frage">${I.note}</button>`}</div>
-  <div class="qbody" id="qbody"><div class="qcard glass" style="--c:${cssC(q.f)}"><div class="qmeta"><span class="dot"></span><span class="lab">${FACH[q.f].n} · ${esc(q.t)}</span><span class="typ">${stufenBalken(q.st, cssC(q.f))}${STN[q.st]}</span></div><div class="qtext">${esc(q.q)}</div>${q.v && typeof FIG!=="undefined" && FIG[q.v] ? `<div class="fig">${FIG[q.v]()}</div>` : ""}</div>${body}<div id="fb"></div></div>
+  <div class="qbody" id="qbody"><div class="qcard glass karte" id="karte" style="--c:${cssC(q.f)}"><div class="kface kfront"><div class="qmeta"><span class="dot"></span><span class="lab">${FACH[q.f].n} · ${esc(q.t)}</span><span class="typ">${stufenBalken(q.st, cssC(q.f))}${STN[q.st]}</span></div><div class="qtext">${esc(q.q)}</div>${q.v && typeof FIG!=="undefined" && FIG[q.v] ? `<div class="fig">${FIG[q.v]()}</div>` : ""}</div></div>${body}<div id="fb"></div></div>
   <div class="qfoot" id="qfoot"></div></div>`;
   if(q.typ==="ord") drawOrd(); if(q.typ==="pair") drawPairs();
   el.querySelector("#qbody").scrollTop=0;
@@ -1937,6 +2014,11 @@ function record(ok){
   const q=Q.list[Q.i], gp=gPre(q), c=S.cards[q.id]||{b:0,r:0,w:0}, dn=dayNum();
   if(ok){ c.b=Math.min(5,c.b+1); c.r++; } else { c.b=1; c.w++; }
   c.due = dn + (ok ? INTERVAL[c.b] : 0); c.last=ok; S.cards[q.id]=c;
+  /* 3.2: Wiederholung in derselben Runde – richtig zählt dann nur als „morgen wieder“, nicht als Aufstieg */
+  const isRep = !!(Q.isRep && Q.isRep[Q.i]);
+  if(ok && isRep){ c.b=1; c.due=dn+INTERVAL[1]; }
+  let reIn = false;
+  if(!ok && !Q.exam && !isRep && Q.list.length < 40){ Q.isRep = Q.isRep || []; const pos = Math.min(Q.list.length, Q.i+3); Q.list.splice(pos, 0, q); Q.isRep.splice(pos, 0, true); reIn = true; }
   const k=dayKey(); const d=S.days[k]||{n:0,r:0}; d.n++; if(ok) d.r++; S.days[k]=d;
   const df=S.df[k]||(S.df[k]={}); df[q.f]=(df[q.f]||0)+1; save();
   Q.res[Q.i]=ok; Q.state.done=true;
@@ -1945,12 +2027,19 @@ function record(ok){
   haptic(ok);
   const extra = q.typ==="ord" && !ok ? `<ol>${q.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>` : "";
   const pairExtra = q.typ==="pair" && !ok ? `<p style="color:var(--ink-2);font-size:14px">${Q.state.miss} ${Q.state.miss===1?"Fehlversuch":"Fehlversuche"} beim Zuordnen – die Frage kommt bald wieder.</p>` : "";
-  $("#fb").innerHTML = `<div class="fb glass"><div class="fh"><span class="badge ${ok?"ok":"no"}">${ok?I.check:I.x}</span><b>${ok?["Richtig","Genau","Sitzt"][Math.floor(Math.random()*3)]:"Nicht ganz"}</b></div>
-    ${extra}${pairExtra}<p>${q.typ==="wf" ? `<b>Die Aussage ist ${q.c?"wahr":"falsch"}.</b> `+esc(q.e.replace(/^(Richtig|Falsch)\s*[.–-]?\s*/,"").replace(/^./,c=>c.toUpperCase())) : esc(q.e)}</p>${q.ev && typeof FIG!=="undefined" && FIG[q.ev] ? `<div class="fig">${FIG[q.ev]()}</div>` : ""}<div class="src">${I.book}${esc(q.s)}</div>${folBtn(q.id)}${FORM.some(x=>x.f===q.f && x.t===q.t) ? `<button class="more press" data-act="formeln" data-f="${q.f}" data-t="${esc(q.t)}">Formeln zum Thema ${I.chev}</button>` : ""}${typeof THEMEN!=="undefined" && THEMEN[q.f+"|"+q.t] ? `<button class="more press" data-act="more">Mehr erfahren ${I.chev}</button><div class="moretext" hidden><b>${esc(q.t)}</b><p>${esc(THEMEN[q.f+"|"+q.t])}</p></div>` : ""}</div>`;
+  const kast = ok ? (isRep ? `Bleibt in Fach 1 · morgen wieder` : `Rückt in Fach ${c.b} von 5 · wieder in ${INTERVAL[c.b]} ${INTERVAL[c.b]===1?"Tag":"Tagen"}`) : (reIn ? `Zurück in Fach 1 · kommt in dieser Runde noch einmal` : `Zurück in Fach 1 · kommt heute noch einmal`);
+  const richtig = q.typ==="mc" && !ok ? `<div class="kright"><span>Richtige Antwort</span>${esc(q.a[0])}</div>` : "";
+  $("#fb").innerHTML = "";
+  $("#karte").insertAdjacentHTML("beforeend", `<div class="kface kback fb"><div class="fh"><span class="badge ${ok?"ok":"no"}">${ok?I.check:I.x}</span><b>${ok?["Richtig","Genau","Sitzt"][Math.floor(Math.random()*3)]:"Nicht ganz"}</b><button class="kturn press" data-act="kflip" aria-label="Karte umdrehen">${I.redo}Frage</button></div>
+    <div class="kkasten${ok?" ok":""}"><span class="kbox">${[1,2,3,4,5].map(i=>`<i class="${i<=c.b?"on":""}"></i>`).join("")}</span>${kast}</div>${richtig}
+    ${extra}${pairExtra}<p>${q.typ==="wf" ? `<b>Die Aussage ist ${q.c?"wahr":"falsch"}.</b> `+esc(q.e.replace(/^(Richtig|Falsch)\s*[.–-]?\s*/,"").replace(/^./,c=>c.toUpperCase())) : esc(q.e)}</p>${q.ev && typeof FIG!=="undefined" && FIG[q.ev] ? `<div class="fig">${FIG[q.ev]()}</div>` : ""}<div class="src">${I.book}${esc(q.s)}</div>${folBtn(q.id)}${FORM.some(x=>x.f===q.f && x.t===q.t) ? `<button class="more press" data-act="formeln" data-f="${q.f}" data-t="${esc(q.t)}">Formeln zum Thema ${I.chev}</button>` : ""}${typeof THEMEN!=="undefined" && THEMEN[q.f+"|"+q.t] ? `<button class="more press" data-act="more">Mehr erfahren ${I.chev}</button><div class="moretext" hidden><b>${esc(q.t)}</b><p>${esc(THEMEN[q.f+"|"+q.t])}</p></div>` : ""}</div>`);
+  $("#karte .kfront").insertAdjacentHTML("beforeend", `<button class="kturn kfr press" data-act="kflip" aria-label="Karte umdrehen">${I.redo}Antwort</button>`);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ const k=$("#karte"); if(k) k.classList.add("flip"); }));
   if(gchip && gOn()) $("#fb").insertAdjacentHTML("afterbegin", gchip);
   $("#qfoot").innerHTML = `<button class="cta press" data-act="next">${Q.i<Q.list.length-1?"Weiter":"Ergebnis ansehen"}</button>`;
   document.querySelector(".seg").innerHTML = segs().replace('class="cur"', `class="${ok?"r":"f"}"`);
-  setTimeout(()=>{const b=$("#qbody"); b.scrollTo({top:b.scrollHeight,behavior:"smooth"});},60);
+  const qc = document.querySelector(".qcount"); if(qc && !Q.exam) qc.textContent = `${Q.i+1}/${Q.list.length}`;
+  setTimeout(()=>{const b=$("#qbody"); b.scrollTo({top:0,behavior:"smooth"});},60);
 }
 function next(){ if(Q.i<Q.list.length-1){ Q.i++; renderQ(); } else result(); }
 function result(){
@@ -1960,11 +2049,12 @@ function result(){
   $("#quiz").innerHTML = `<div class="ambient"><i></i><i></i><i></i><i></i></div><div class="qwrap"><div class="qbody"><div class="res">
     ${ring(p,170,16,p>=.5?"#7fe8a0":"#ffb199",p>=.5?"var(--ok)":"var(--bad)",`<b>${r}/${n}</b><span>richtig</span>`)}
     <h1>${head}</h1><p class="sub">${Q.label} · ${mins} Min.</p>${gChip(Q.coins)}
-    <div class="rlist glass">${Q.list.map((q,k)=>`<div class="ritem"><span class="m ${Q.res[k]?"ok":"no"}">${Q.res[k]?I.check:I.x}</span><div>${esc(q.q)}<small>${FACH[q.f].n} · ${esc(q.t)}</small></div></div>`).join("")}</div>
+    <div class="rlist glass">${Q.list.map((q,k)=>`<div class="ritem"><span class="m ${Q.res[k]?"ok":"no"}">${Q.res[k]?I.check:I.x}</span><div>${esc(q.q)}<small>${FACH[q.f].n} · ${esc(q.t)}${Q.isRep && Q.isRep[k] ? " · Wiederholung" : ""}</small></div></div>`).join("")}</div>
   </div></div><div class="qfoot" style="display:flex;flex-direction:column;gap:10px">
-    ${r<n?`<button class="cta press" data-act="again-wrong">${I.redo}Fehler gleich wiederholen</button>`:""}
+    ${[...new Map(Q.list.map((q,k)=>[q,Q.res[k]])).values()].some(x=>!x)?`<button class="cta press" data-act="again-wrong">${I.redo}Fehler gleich wiederholen</button>`:""}
     ${gCityBtn()}<button class="btn2 glass press" style="height:56px;width:100%;flex:none" data-act="done">Fertig</button></div></div>`;
-  Q.wrong = Q.list.filter((_,k)=>!Q.res[k]);
+  const lastRes = new Map(); Q.list.forEach((q,k)=>lastRes.set(q, Q.res[k]));
+  Q.wrong = [...lastRes].filter(([,ok])=>!ok).map(([q])=>q);
   animateRings($("#quiz"));
 }
 
@@ -5156,6 +5246,8 @@ document.addEventListener("click", e => {
   else if(a==="start-quick") startQuiz(shuffle(FRAGEN).slice(0,5),"Schnelle Runde");
   else if(a==="start-wrong") startQuiz(interleave(shuffle(wrongNow()).slice(0,10)),"Fehler wiederholen");
   else if(a==="subject") subjectSheet(b.dataset.f);
+  else if(a==="kflip"){ const k=$("#karte"); if(k) k.classList.toggle("flip"); }
+  else if(a==="luecken"){ const f=b.dataset.f, L=kastenInfo(f).luecken.map(x=>x.t), qs=qsOf(f).filter(q=>L.includes(q.t)), pool=qs.filter(q=>{const c=card(q.id); return c && (c.last===false || c.b<=2);}); startQuiz(buildSession(pool.length>=5?pool:qs,10),`${FACH[f].n} · Lücken`); }
   else if(a==="tiefe"){ const f=b.dataset.f; if(S.tiefeAus[f]) delete S.tiefeAus[f]; else S.tiefeAus[f]=1; save(); subjectSheet(f); toast(tiefeAn(f) ? "Von leicht nach schwer: an" : "Reihenfolge aus – neue Fragen gemischt"); }
   else if(a==="start-subject") startQuiz(buildSession(qsOf(b.dataset.f),10),FACH[b.dataset.f].n);
   else if(a==="start-topic"){ const f=b.dataset.f, t=b.dataset.t; if(Q && Q.res && !$("#quiz").hidden && Q.timer) clearInterval(Q.timer); startQuiz(buildSession(qsOf(f).filter(q=>q.t===t),10),`${FACH[f].n} · ${t}`); }
